@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Sentiment Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🤖 AI Sentiment Analysis</h1>
+            <p>Analyze customer reviews using Artificial Intelligence</p>
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <textarea
+                name="review"
+                rows="6"
+                placeholder="Type your review here..."></textarea>
+
+            <button type="submit">
+                Analyze Sentiment
+            </button>
+
+        </form>
+
+        {% if prediction %}
+
+        <div class="result">
+
+            {% if prediction == "positive" %}
+                <h2>😊 Positive Review</h2>
+
+            {% elif prediction == "negative" %}
+                <h2>😞 Negative Review</h2>
+
+            {% else %}
+                <h2>😐 {{ prediction }}</h2>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
